@@ -54,6 +54,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header) + 12px);
 }
 
 body {
@@ -101,13 +102,9 @@ input {
   color: inherit;
 }
 
-:focus {
-  outline: none;
-}
-
 :focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 main:focus {
@@ -180,7 +177,7 @@ h2,
 }
 
 .site-header.is-scrolled {
-  border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -1px var(--line);
 }
 
 .bar {
@@ -277,6 +274,7 @@ h2,
   left: 0;
   right: 0;
   height: calc(100vh - var(--header));
+  height: calc(100dvh - var(--header));
   padding: 16px;
   background: var(--bg);
   overflow: auto;
@@ -317,21 +315,12 @@ h2,
 }
 
 .btn--primary {
-  background: var(--strong);
-  color: #0b0614;
-}
-
-.btn--primary:hover {
-  background: #a888f6;
+  color: var(--bg);
 }
 
 .btn--secondary {
   border-color: rgba(205, 184, 242, 0.4);
   color: var(--ink);
-}
-
-.btn--secondary:hover {
-  border-color: var(--accent);
 }
 
 .hero {
@@ -939,7 +928,7 @@ section {
   gap: 16px;
   width: min(100% - 32px, var(--max));
   margin-inline: auto;
-  padding: 32px 0;
+  padding: 24px 0;
 }
 
 .footer-socials {
@@ -960,11 +949,6 @@ section {
   color: var(--accent);
 }
 
-.footer-socials__btn:hover {
-  color: var(--ink);
-  border-color: var(--accent);
-}
-
 .footer-socials__text {
   padding: 8px;
   color: var(--accent);
@@ -978,6 +962,7 @@ section {
 }
 
 .footer-copy {
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 20px;
@@ -1178,6 +1163,11 @@ section {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
   .js .links line,
   .js .orgflow__lines line { stroke-dashoffset: 0; animation: none; }
 
@@ -2898,8 +2888,6 @@ section {
   line-height: 24px;
 }
 
-.btn--primary:hover,
-.btn--primary:focus-visible { background: #a888f6; }
 .btn--secondary:hover,
 .btn--secondary:focus-visible { border-color: var(--accent); }
 .nav-link:hover,
@@ -4091,13 +4079,14 @@ button.map-cluster.map-label.map-cluster--live { background: var(--london); }
 }
 
 .btn {
-  border-radius: 14px;
+  border-radius: 12px;
+  text-align: center;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 18px rgba(8, 2, 20, 0.35);
   transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease, border-color 140ms ease;
 }
 
 .btn--primary {
-  background: linear-gradient(180deg, #b79af8 0%, #8a5cf0 55%, #7344e4 100%);
+  background: linear-gradient(180deg, #cdb8f2, #a888f6);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 18px rgba(88, 40, 180, 0.45);
 }
 
@@ -4107,6 +4096,7 @@ button.map-cluster.map-label.map-cluster--live { background: var(--london); }
 }
 
 .btn--primary::after {
+  flex: none;
   content: "";
   width: 8px;
   height: 8px;
@@ -4122,17 +4112,12 @@ button.map-cluster.map-label.map-cluster--live { background: var(--london); }
 
 .btn--primary:hover,
 .btn--primary:focus-visible {
-  background: linear-gradient(180deg, #cbb8ff 0%, #9a70f6 55%, #8154ea 100%);
+  background: linear-gradient(180deg, #e7dff6, #b79af8);
 }
 
 .btn:active {
   transform: translateY(1px);
   box-shadow: inset 0 2px 6px rgba(8, 2, 20, 0.4);
-}
-
-.btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 .event-card--dated {
@@ -4593,7 +4578,7 @@ button.map-cluster.map-label.map-cluster--live { background: var(--london); }
   .logo-marquee:hover .logo-strip.is-marquee { animation-play-state: paused; }
   .btn--primary:hover,
   .btn--primary:focus-visible {
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 28px rgba(138, 92, 240, 0.55);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 16px rgba(138, 92, 240, 0.32);
   }
 }
 
@@ -6042,6 +6027,17 @@ a.city-row {
 }
 
 .chapter-card__go { margin-left: auto; }
+
+:is(.chapter-entry, .chapter-badge a, .footer-socials__text, .mobile-menu a:not(.btn)):is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.region-switch:is(:hover, :focus-visible) {
+  background: rgba(138, 92, 240, 0.22);
+  color: var(--ink);
+}
 
 .page-chapter .hero-glow {
   background: radial-gradient(circle, rgba(245, 208, 254, 0.32), rgba(138, 92, 240, 0) 68%);
