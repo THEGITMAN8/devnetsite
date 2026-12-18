@@ -4985,7 +4985,7 @@ main .block h2,
   vector-effect: non-scaling-stroke;
 }
 
-.na-map .na-arc.is-offscreen { stroke: transparent; }
+.na-map .na-arc.is-offscreen { stroke: rgba(216, 199, 255, 0.28); }
 
 .na-map .pin.is-hidden,
 .na-map .pin--cluster.is-hidden {
