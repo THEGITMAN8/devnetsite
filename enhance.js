@@ -285,6 +285,22 @@ function mountMarquee() {
   strip.classList.add("is-marquee");
 }
 
+function mountTilt() {
+  if (reduceQuery.matches) return;
+  document.querySelectorAll(".btn--primary").forEach(function (btn) {
+    btn.addEventListener("pointermove", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var rect = btn.getBoundingClientRect();
+      var px = (event.clientX - rect.left) / rect.width - 0.5;
+      var py = (event.clientY - rect.top) / rect.height - 0.5;
+      btn.style.transform = "translate(" + (px * 6).toFixed(1) + "px," + (py * 4).toFixed(1) + "px)";
+    });
+    btn.addEventListener("pointerleave", function () {
+      btn.style.transform = "";
+    });
+  });
+}
+
 function mountCounts() {
   var reduced = plainMotion() || !window.gsap || !window.ScrollTrigger;
   document.querySelectorAll(".chapter-facts, .hero-count").forEach(function (group) {
@@ -334,6 +350,7 @@ function mountCounts() {
 
 mountGlobe();
 mountMarquee();
+mountTilt();
 mountMotion();
 mountCounts();
 window.addEventListener("load", function () {
