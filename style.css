@@ -2236,16 +2236,6 @@ h2,
 .brand img { width: 78px; height: 36px; max-width: none; object-fit: contain; }
 .site-header, .bar { overflow: visible; }
 
-.nav-link--pill {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  background: var(--strong);
-  color: #0b0614;
-  font-weight: 700;
-}
-.nav-link--pill:hover { color: #0b0614; background: #a888f6; }
 
 .beliefs p, .tile__l, .do-row span, .city-row, .map-notes p, .hosted li, .faq p, .info-card p, .social-card p, .social-row span {
   color: #e4d8f5;
@@ -2824,7 +2814,7 @@ h2,
   place-items: center;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 12px;
   background: #12091f;
   color: var(--ink);
   cursor: pointer;
@@ -2886,8 +2876,6 @@ h2,
 .btn--secondary:focus-visible { border-color: var(--accent); }
 .nav-link:hover,
 .nav-link:focus-visible { color: var(--ink); }
-.nav-link--pill:hover,
-.nav-link--pill:focus-visible { color: #0b0614; background: #a888f6; }
 .menu-toggle:hover,
 .menu-toggle:focus-visible { border-color: var(--accent); }
 .footer-socials__btn:hover,
@@ -2955,14 +2943,6 @@ h2,
 }
 .nav-indicator.is-on { opacity: 1; }
 .nav-link[aria-current] { box-shadow: none; color: var(--ink); }
-.nav-link--pill {
-  display: inline;
-  min-height: 0;
-  padding: 8px;
-  background: transparent;
-  color: var(--muted);
-  font-weight: 500;
-}
 
 .hero {
   display: flex;
@@ -3686,8 +3666,8 @@ body:has(.missing) main { flex: 1; }
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: var(--strong);
-  color: #0b0614;
+  background: var(--accent);
+  color: var(--bg);
   font: 700 13px/16px var(--font);
   white-space: nowrap;
   transform: translate(-50%, -50%) scale(var(--pin-scale));
@@ -4001,8 +3981,8 @@ body:has(.missing) main { flex: 1; }
   transform: translate(-50%, -110%);
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--strong);
-  color: #0b0614;
+  background: var(--accent);
+  color: var(--bg);
   font: 700 13px/16px var(--font);
   white-space: nowrap;
   pointer-events: none;
@@ -4040,8 +4020,8 @@ button.map-cluster.map-label {
   min-width: 0;
   padding: 7px 12px;
   overflow: visible;
-  background: var(--strong);
-  color: #0b0614;
+  background: var(--accent);
+  color: var(--bg);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -4049,6 +4029,8 @@ button.map-cluster.map-label {
 button.map-cluster.map-label.map-cluster--live { background: var(--london); }
 
 @media (min-width: 768px) {
+  .block::before { width: min(100% - 48px, var(--max)); }
+
   .block,
   .page {
     padding: 40px 0;
@@ -4788,7 +4770,7 @@ main .block h2,
   background: var(--card);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 768px) {
   .recap-roll {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
@@ -4822,99 +4804,6 @@ main .block h2,
 
 .social-row a:hover {
   border-color: var(--accent);
-}
-
-.milestones {
-  display: grid;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.milestones li {
-  position: relative;
-  padding: 0 0 28px 24px;
-}
-
-.milestones li::before {
-  content: "";
-  position: absolute;
-  left: 4px;
-  top: 8px;
-  bottom: 0;
-  width: 1px;
-  background: rgba(205, 184, 242, 0.35);
-}
-
-.milestones li::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: var(--london);
-}
-
-.milestones li:last-child {
-  padding-bottom: 0;
-}
-
-.milestones li:last-child::before {
-  display: none;
-}
-
-.milestones time {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.milestones span {
-  display: block;
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-@media (min-width: 900px) {
-  .milestones {
-    position: relative;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 28px;
-    margin-top: 36px;
-    padding: 24px 0 0;
-  }
-
-  .milestones::before {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 0;
-    width: 78%;
-    height: 1px;
-    background: rgba(205, 184, 242, 0.35);
-  }
-
-  .milestones li {
-    padding: 0;
-  }
-
-  .milestones li::before {
-    display: none;
-  }
-
-  .milestones li::after {
-    left: 0;
-    top: -24px;
-  }
-
-  .milestones span {
-    font-size: 20px;
-  }
 }
 
 .network-head {
@@ -5212,49 +5101,6 @@ main .block h2,
   line-height: 26px;
 }
 
-.milestones {
-  display: grid;
-  grid-template-columns: minmax(0, 42rem);
-  gap: 0;
-  margin: 4px 0 0;
-  padding: 0;
-}
-
-.milestones::before { content: none; }
-
-.milestones li {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2px;
-  margin: 0;
-  padding: 16px 0 16px 22px;
-  border-top: 1px solid var(--line);
-}
-
-.milestones li::before {
-  display: block;
-  top: 0;
-  bottom: 0;
-  left: 4px;
-  width: 1px;
-  background: rgba(205, 184, 242, 0.4);
-}
-
-.milestones li::after { top: 22px; }
-
-.milestones time {
-  margin: 0;
-  font-size: 28px;
-  line-height: 32px;
-  letter-spacing: -0.04em;
-}
-
-.milestones span {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 26px;
-}
-
 .build-grid {
   grid-template-columns: 1fr;
   perspective: none;
@@ -5278,15 +5124,6 @@ main .block h2,
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
-}
-
-@media (min-width: 720px) {
-  .milestones li {
-    grid-template-columns: max-content minmax(0, 1fr);
-    gap: 8px 28px;
-    align-items: baseline;
-  }
-
 }
 
 @media (min-width: 960px) {
@@ -5391,6 +5228,15 @@ main .block h2,
   list-style: none;
 }
 
+.build-card:has(summary:is(:hover, :focus-visible)) {
+  border-color: var(--accent);
+}
+
+.build-card summary:focus-visible {
+  border-radius: 12px;
+  outline-offset: -4px;
+}
+
 .build-card summary::-webkit-details-marker { display: none; }
 
 .build-card summary > span {
@@ -5489,10 +5335,6 @@ main .block h2,
   padding: 0;
 }
 
-.milestones::before {
-  content: none;
-}
-
 .milestones > li {
   position: relative;
   display: block;
@@ -5502,11 +5344,7 @@ main .block h2,
   background: transparent;
 }
 
-.milestones > li::before,
-.milestones > li::after {
-  content: none;
-  display: none;
-}
+.milestones:last-child > li:last-child { padding-bottom: 0; }
 
 .milestone__node {
   position: absolute;
@@ -5692,13 +5530,14 @@ main .block h2,
 
 /* Revamp: city pills, western cards, coming up, cursor, speaker crop */
 #network .map-board {
+  margin-top: 0;
   align-items: start;
 }
 
 #network .city-list {
   grid-template-columns: 1fr;
   gap: 16px;
-  margin-top: 16px;
+  margin-top: 0;
 }
 
 #network .directory {
@@ -5939,7 +5778,7 @@ main .block h2,
   margin-top: 4px;
   padding: 20px;
   border: 1px solid rgba(168, 140, 230, 0.45);
-  border-radius: 20px;
+  border-radius: 16px;
   background:
     radial-gradient(80% 80% at 0% 0%, rgba(138, 92, 240, 0.28), transparent 55%),
     var(--card);
