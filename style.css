@@ -5353,12 +5353,14 @@ main .block h2,
   .hero-copy picture,
   .wordmark,
   .hero-count,
+  .hero-founder,
   .hero-actions {
     animation: wordmark-in 0.7s cubic-bezier(0.22, 0.8, 0.24, 1) both;
   }
 
   .wordmark { animation-delay: 0.06s; }
   .hero-count { animation-delay: 0.14s; }
+  .hero-founder { animation-delay: 0.18s; }
   .hero-actions { animation-delay: 0.22s; }
 
   .na-map .na-pins > .pin:nth-child(1) .pin__pulse { animation-delay: 0.05s; }
@@ -6260,6 +6262,46 @@ main .block h2,
     font-size: 20px;
     line-height: 28px;
     padding: 16px 0;
+  }
+}
+
+.hero-founder {
+  margin: 12px 0 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 22px;
+}
+
+.hero-founder a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.hero-founder a:hover,
+.hero-founder a:focus-visible {
+  color: var(--ink);
+}
+
+.hero-founder__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-left: 4px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 20px;
+}
+
+@media (min-width: 960px) {
+  .hero-founder {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 24px;
   }
 }
 
